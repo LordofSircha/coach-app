@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CoachApp</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>CoachApp</h1>
+        <p id="current-date"></p>
+    </header>
+
+    <nav>
+        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="active">Dashboard</button>
+        <button onclick="switchTab('manage')" id="nav-manage">Manage</button>
+    </nav>
+
+    <main id="dashboard" class="view active-view">
+        <h2>Today's Agenda</h2>
+        <div id="session-list">
+            </div>
+    </main>
+
+    <main id="manage" class="view">
+        <h2>Add New Session</h2>
+        <form id="add-session-form">
+            <input type="date" id="session-date" required>
+            <input type="time" id="session-time" required>
+            <select id="session-type">
+                <option value="Personal">Personal Training</option>
+                <option value="Group">Group Class</option>
+            </select>
+            <textarea id="session-plan" placeholder="Drills, reps, notes..." rows="4" required></textarea>
+            <button type="submit" class="btn-primary">Save Session</button>
+        </form>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        // Register Service Worker for PWA installability
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+            .then(() => console.log('Service Worker Registered'));
+        }
+    </script>
+</body>
+</html>
